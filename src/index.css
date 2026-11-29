@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens from the Figma file (see /design-system) ---------- */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #101828;
+  --color-ink-2: #344054;
+  --color-muted: #667085;
+  --color-line: #eaecf0;
+  --color-pine: #0f9d76;
+  --color-pine-dark: #0b7a5c;
+  --color-mint: #e8f7f1;
+  --color-coral: #ff6b4a;
+  --color-sand: #fbf8f3;
+  --color-sun: #ffc845;
+  --color-sky: #4f8cff;
+
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 32px -12px rgb(16 24 40 / 0.14);
+  --shadow-float: 0 2px 6px rgb(16 24 40 / 0.06), 0 30px 60px -20px rgb(16 24 40 / 0.28);
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.6s ease both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pop: pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-grow: grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply tracking-tight; }
+  ::selection { background: var(--color-pine); color: white; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-pine text-white shadow-[0_8px_20px_-8px_rgb(15_157_118/0.7)] hover:bg-pine-dark; }
+@utility btn-dark { @apply btn bg-ink text-white hover:bg-ink-2; }
+@utility btn-outline { @apply btn border border-line bg-white text-ink hover:border-ink; }
+@utility btn-light { @apply btn bg-white text-ink hover:bg-mint; }
+@utility card { @apply rounded-card border border-line bg-white shadow-soft; }
+@utility tag { @apply inline-flex items-center gap-2 rounded-full border border-pine/20 bg-mint px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-pine; }
+@utility input { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/70 focus:border-pine focus:ring-4 focus:ring-pine/10; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } *, *::before { animation-duration: 0.01ms !important; } }
+
+.grid-bg {
+  background-image: linear-gradient(rgb(16 24 40 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(16 24 40 / 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.text-gradient { background: linear-gradient(90deg, var(--color-pine), #22c38e 45%, var(--color-coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prose-fp p { @apply mt-5 leading-8 text-ink-2; }
+.prose-fp h2 { @apply mt-10 text-2xl font-bold; }
+.prose-fp ul { @apply mt-5 list-disc space-y-2 pl-6 text-ink-2; }
+.prose-fp blockquote { @apply mt-8 rounded-2xl border-l-4 border-pine bg-mint px-6 py-5 text-lg font-semibold text-ink; }
