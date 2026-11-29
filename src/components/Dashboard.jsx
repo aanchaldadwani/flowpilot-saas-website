@@ -56,8 +56,8 @@ export default function Dashboard({ compact = false }) {
               <div className="flex items-center justify-between"><p className="text-xs font-bold">Weekly velocity</p><span className="flex items-center gap-1 text-[11px] font-bold text-pine"><FiTrendingUp /> +18%</span></div>
               <div className="mt-3 flex h-28 items-end gap-2">
                 {BARS.map((b, i) => (
-                  <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                    <div className={cx('w-full origin-bottom animate-grow rounded-md', i === 5 ? 'bg-pine' : 'bg-pine/25')} style={{ height: `${b}%`, animationDelay: `${i * 90}ms` }} />
+                  <div key={i} className="flex h-full flex-1 flex-col items-center gap-1">
+                    <div className="flex w-full flex-1 items-end"><div className={cx('w-full origin-bottom animate-grow rounded-md', i === 5 ? 'bg-pine' : 'bg-pine/25')} style={{ height: `${b}%`, animationDelay: `${i * 90}ms` }} /></div>
                     <span className="text-[10px] text-muted">{DAYS[i]}</span>
                   </div>
                 ))}
