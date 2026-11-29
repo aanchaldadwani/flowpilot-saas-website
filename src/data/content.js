@@ -15,7 +15,7 @@ export const PHOTOS = {
   t4: '36712860/pexels-photo-36712860.jpeg',
 }
 
-export const LOGOS = ['Northwind', 'Lumina', 'Kraftly', 'Orbitex', 'Veloce', 'Brightpath', 'Nimbus', 'Quantra']
+export const LOGOS = ['Slack', 'GitHub', 'Figma', 'Google Drive', 'Notion', 'Jira', 'Zoom']
 
 export const FEATURES = [
   { key: 'ai', title: 'AI task planner', text: 'Describe a goal in one sentence and Flowpilot turns it into tasks, owners and deadlines.' },
@@ -33,10 +33,10 @@ export const STEPS = [
 ]
 
 export const TESTIMONIALS = [
-  { name: 'Hannah Lee', role: 'Product Lead, Lumina', text: 'We cut our weekly planning meeting from two hours to fifteen minutes. The AI planner is scary good.' },
-  { name: 'Omar Siddiqui', role: 'CTO, Kraftly', text: 'Flowpilot replaced three tools for us. The dashboards finally give leadership a clear view of every project.' },
-  { name: 'Sofia Martins', role: 'Ops Manager, Veloce', text: 'Automations alone save my team about six hours a week. Onboarding took one afternoon.' },
-  { name: 'Daniel Brooks', role: 'Founder, Nimbus', text: 'Clean, fast and genuinely pleasant to use. Our designers and engineers both love it.' },
+  { name: 'Hannah Lee', role: 'Product Lead, Lumina', text: "Our Monday planning used to run past lunch. Now it's about 20 minutes, mostly because the first draft of the sprint is already there." },
+  { name: 'Omar Siddiqui', role: 'CTO, Kraftly', text: "We moved over from Jira and a shared spreadsheet. It took a week to get used to, but nobody wants to go back." },
+  { name: 'Sofia Martins', role: 'Ops Manager, Veloce', text: 'The automations are the part I would miss most. Review requests and reminders just happen now.' },
+  { name: 'Daniel Brooks', role: 'Founder, Nimbus', text: "It's simple enough that our designers actually update their tasks, which was never true before." },
 ]
 
 export const PLANS = [

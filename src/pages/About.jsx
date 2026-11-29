@@ -14,7 +14,7 @@ const TIMELINE = [
   ['2022', 'Founded by two ex-product managers tired of messy project tools.'],
   ['2023', 'Launched publicly. 1,000 teams signed up in the first month.'],
   ['2024', 'Released the AI task planner and raised our seed round.'],
-  ['2026', '12,000+ teams in 60 countries plan their work with Flowpilot.'],
+  ['2026', 'Teams in more than 60 countries now plan their work with Flowpilot.'],
 ]
 
 export default function About() {

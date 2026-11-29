@@ -86,8 +86,8 @@ export function CTABand() {
         <div className="pointer-events-none absolute -left-20 -top-24 size-80 rounded-full bg-pine/50 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-10 size-80 rounded-full bg-coral/40 blur-3xl" />
         <div className="relative">
-          <h2 className="mx-auto max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">Ready to plan less and ship more?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-white/70">Join 12,000+ teams using Flowpilot. Free forever for small teams, no credit card needed.</p>
+          <h2 className="mx-auto max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">Try it on your next sprint</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-white/70">Free for teams up to 5 people. No credit card, and you can import your tasks from Jira or Trello.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link to="/pricing" className="btn-primary">Start free trial <FiArrowRight /></Link>
             <Link to="/contact" className="btn border border-white/20 text-white hover:bg-white/10">Book a demo</Link>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FiArrowRight, FiPlay, FiCheck, FiStar, FiZap, FiBell, FiChevronDown } from 'react-icons/fi'
+import { FiArrowRight, FiCheck, FiZap, FiBell, FiChevronDown } from 'react-icons/fi'
 import { Link, navigate } from '../lib/router'
 import { LOGOS, FEATURES, STEPS, TESTIMONIALS, FAQ } from '../data/content'
 import { cx, useTitle, isEmail } from '../lib/utils'
@@ -18,26 +18,25 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-sand pb-10">
       <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div className="pointer-events-none absolute -top-48 left-1/2 h-[28rem] w-[60rem] -translate-x-1/2 rounded-full bg-pine/20 blur-3xl" />
       <div className="container-x relative pt-16 text-center sm:pt-24">
-        <Link to="/blog/plan-a-sprint-in-15-minutes" className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold shadow-soft">
-          <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs text-white">New</span> AI Sprint Planner is live <FiArrowRight />
+        <Link to="/blog/plan-a-sprint-in-15-minutes" className="inline-flex animate-fade-up items-center gap-1.5 text-sm font-semibold text-pine hover:underline">
+          From our blog: how we plan a sprint in 15 minutes <FiArrowRight />
         </Link>
         <h1 className="mx-auto mt-7 max-w-4xl animate-fade-up text-5xl font-extrabold leading-[1.02] [animation-delay:80ms] sm:text-7xl">
-          Plan less. <span className="text-gradient">Ship more.</span>
+          Sprint planning that doesn't take <span className="text-pine">all of Monday</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl animate-fade-up text-lg text-muted [animation-delay:160ms] sm:text-xl">
-          Flowpilot is the AI project manager for fast teams. Turn ideas into clear plans, automate busywork and see every project in real time.
+          Write down what you want to ship. Flowpilot breaks it into tasks, suggests who takes what, and keeps the board up to date while your team works.
         </p>
         <form onSubmit={submit} noValidate className="mx-auto mt-9 flex max-w-lg animate-fade-up flex-col gap-3 [animation-delay:240ms] sm:flex-row">
           <div className="flex-1 text-left">
             <input value={email} onChange={(e) => { setEmail(e.target.value); setErr('') }} placeholder="Enter your work email" className="input rounded-full! py-3.5 shadow-soft" aria-label="Work email" />
             {err && <p className="mt-1.5 pl-4 text-xs font-semibold text-coral">{err}</p>}
           </div>
-          <button className="btn-primary h-[50px]">Start free trial</button>
+          <button className="btn-primary h-[50px]">Get started free</button>
         </form>
         <div className="mt-6 flex animate-fade-up flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted [animation-delay:320ms]">
-          {['Free 14-day trial', 'No credit card', 'Cancel anytime'].map((t) => <span key={t} className="flex items-center gap-1.5"><FiCheck className="text-pine" /> {t}</span>)}
+          {['Free for teams up to 5', 'No credit card'].map((t) => <span key={t} className="flex items-center gap-1.5"><FiCheck className="text-pine" /> {t}</span>)}
         </div>
 
         <div className="relative mx-auto mt-16 max-w-5xl animate-fade-up [animation-delay:380ms]">
@@ -59,10 +58,10 @@ function Hero() {
 function Logos() {
   return (
     <section className="border-y border-line bg-white py-10">
-      <p className="text-center text-sm font-semibold text-muted">Trusted by 12,000+ product teams worldwide</p>
-      <div className="relative mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-        <div className="flex w-max animate-marquee gap-16 pr-16">
-          {[...LOGOS, ...LOGOS].map((l, i) => <span key={i} className="text-2xl font-extrabold tracking-tight text-ink/30">{l}</span>)}
+      <div className="container-x flex flex-col items-center gap-5 lg:flex-row lg:justify-between">
+        <p className="text-sm font-semibold text-muted">Connects to the tools you already use</p>
+        <div className="flex flex-wrap justify-center gap-x-9 gap-y-3">
+          {LOGOS.map((l) => <span key={l} className="text-lg font-bold text-ink/45">{l}</span>)}
         </div>
       </div>
     </section>
@@ -73,7 +72,7 @@ function Bento() {
   const spans = ['md:col-span-2', '', '', 'md:col-span-2', '', '']
   return (
     <section className="container-x py-24">
-      <SectionHead tag="Features" title="Everything your team needs to move faster" text="One workspace for planning, tracking and reporting, with AI that does the busywork for you." />
+      <SectionHead tag="Features" title="What's inside Flowpilot" text="Planning, boards, automations and reports in one place, so you're not jumping between five tabs." />
       <div className="grid gap-5 md:grid-cols-4">
         {FEATURES.map((f, i) => (
           <Reveal key={f.key} delay={(i % 3) * 90} className={cx('group card flex flex-col overflow-hidden p-7 transition duration-300 hover:-translate-y-1 hover:shadow-float', spans[i], i === 0 && 'bg-mint')}>
@@ -92,7 +91,7 @@ function HowItWorks() {
   return (
     <section className="bg-ink py-24 text-white">
       <div className="container-x">
-        <SectionHead light tag="How it works" title="From idea to launch in three steps" />
+        <SectionHead light tag="How it works" title="How a sprint works in Flowpilot" />
         <div className="relative grid gap-6 md:grid-cols-3">
           <div className="absolute left-[16%] right-[16%] top-9 hidden h-px bg-gradient-to-r from-pine via-white/30 to-coral md:block" />
           {STEPS.map((s, i) => (
@@ -109,7 +108,7 @@ function HowItWorks() {
 }
 
 function Stats() {
-  const S = [[12000, '+', 'Teams on Flowpilot'], [38, '%', 'Faster delivery on average'], [6, 'h', 'Saved per person / week'], [4.9, '/5', 'Average customer rating', 1]]
+  const S = [[15, ' min', 'Average sprint planning time'], [50, '+', 'Ready-made automations'], [8, '', 'Built-in integrations'], [99.9, '%', 'Uptime over the last year', 1]]
   return (
     <section className="container-x py-24">
       <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
@@ -131,10 +130,9 @@ function Testimonials() {
   return (
     <section className="bg-mint py-24">
       <div className="container-x">
-        <SectionHead tag="Loved by teams" title="Don't just take our word for it" />
+        <SectionHead tag="Customers" title="What teams say after a month" />
         <Reveal className="mx-auto max-w-3xl text-center">
-          <div className="flex justify-center gap-1 text-sun">{Array.from({ length: 5 }).map((_, k) => <FiStar key={k} className="fill-current" size={20} />)}</div>
-          <blockquote key={i} className="mt-6 animate-fade-in text-2xl font-bold leading-snug sm:text-3xl">“{t.text}”</blockquote>
+          <blockquote key={i} className="animate-fade-in text-2xl font-bold leading-snug sm:text-3xl">“{t.text}”</blockquote>
           <div key={`a${i}`} className="mt-8 flex animate-fade-in items-center justify-center gap-3">
             <Avatar name={t.name} className="size-12 text-sm" />
             <div className="text-left"><p className="font-bold">{t.name}</p><p className="text-sm text-muted">{t.role}</p></div>
@@ -177,7 +175,7 @@ export default function Home() {
       <Stats />
       <Testimonials />
       <section className="container-x py-24">
-        <SectionHead tag="FAQ" title="Questions? We've got answers" />
+        <SectionHead tag="FAQ" title="Common questions" />
         <Reveal><Faq /></Reveal>
       </section>
       <CTABand />
