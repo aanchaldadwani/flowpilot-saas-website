@@ -70,7 +70,7 @@ function Logos() {
 }
 
 function Bento() {
-  const spans = ['md:col-span-2', '', '', 'md:col-span-2', '', 'md:col-span-2']
+  const spans = ['md:col-span-2', '', '', 'md:col-span-2', '', '']
   return (
     <section className="container-x py-24">
       <SectionHead tag="Features" title="Everything your team needs to move faster" text="One workspace for planning, tracking and reporting, with AI that does the busywork for you." />
