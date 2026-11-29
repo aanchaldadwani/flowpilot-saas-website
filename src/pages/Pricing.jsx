@@ -24,7 +24,7 @@ export default function Pricing({ query }) {
         </div>
       </PageHero>
 
-      <section className="container-x -mt-4 pb-10">
+      <section className="container-x relative -mt-4 pb-10">
         <div className="grid items-start gap-6 lg:grid-cols-3">
           {PLANS.map((p, i) => (
             <Reveal key={p.id} delay={i * 100} className={cx('relative rounded-[2rem] p-8 transition duration-300 hover:-translate-y-1', p.popular ? 'bg-ink text-white shadow-float lg:-mt-4 lg:pb-12' : 'card')}>

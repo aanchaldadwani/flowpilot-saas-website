@@ -22,7 +22,7 @@ export default function Features() {
     <>
       <PageHero crumb="Features" tag="Features" title="Powerful features, delightfully simple" text="Everything you need to plan, track and ship projects, with AI working quietly in the background." />
 
-      <section className="container-x -mt-6 pb-10">
+      <section className="container-x relative -mt-6 pb-10">
         <Reveal className="mx-auto max-w-5xl"><Dashboard /></Reveal>
       </section>
 
