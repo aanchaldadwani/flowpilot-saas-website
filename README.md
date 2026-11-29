@@ -10,7 +10,7 @@ Built by [Aanchal Dadwani](https://github.com/aanchaldadwani) – React & Tailwi
 
 | # | Page | Highlights |
 |---|------|-----------|
-| 1 | **Home** | Hero with email sign-up, interactive app dashboard built in React, floating cards, logo marquee, bento feature grid, 3-step process, animated counters, testimonial slider, FAQ, CTA |
+| 1 | **Home** | Hero with email sign-up, interactive app dashboard built in React, floating cards, integrations strip, bento feature grid, 3-step process, animated counters, testimonial slider, FAQ, CTA |
 | 2 | **Features** | Alternating feature sections with UI illustrations, before/after comparison, integrations grid |
 | 3 | **Pricing** | Monthly / yearly toggle (-20%), 3 plans, full comparison table, FAQ |
 | 4 | **About** | Photo grid, mission, values, company timeline, team cards |
@@ -22,7 +22,7 @@ Bonus: a **Design system** page (`/design-system`) that documents the Figma toke
 ## Features
 
 - Pixel-perfect, mobile-first responsive layout
-- Smooth scroll-reveal, hover, floating, marquee and count-up animations
+- Smooth scroll-reveal, hover, floating and count-up animations
 - Interactive dashboard mock-up made entirely from React components (no screenshots)
 - Reusable components (`SectionHead`, `PageHero`, `Reveal`, `Counter`, `Faq`, `CTABand` …)
 - Form validation with error, loading and success states
