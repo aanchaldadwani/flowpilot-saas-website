@@ -3,6 +3,7 @@ import { FiMail, FiMessageCircle, FiMapPin, FiCheck, FiSend, FiClock } from 'rea
 import { cx, useTitle, isEmail } from '../lib/utils'
 import { PageHero, Reveal, Field } from '../components/ui'
 import { Faq } from './Home'
+import { sendMessage } from '../lib/contact'
 
 const TOPICS = ['Book a demo', 'Sales & pricing', 'Product support', 'Partnerships', 'Careers', 'Something else']
 const blank = (plan) => ({ name: '', email: '', company: '', size: '1–10', topic: plan ? 'Sales & pricing' : 'Book a demo', message: plan ? `I'm interested in the ${plan[0].toUpperCase() + plan.slice(1)} plan.` : '', agree: false })
@@ -14,8 +15,9 @@ export default function Contact({ query }) {
   const [status, setStatus] = useState('idle') // idle | sending | sent
   const up = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
+    if (f.website) return // hidden field: only bots fill it in
     const er = {}
     if (f.name.trim().length < 2) er.name = 'Please enter your name'
     if (!isEmail(f.email)) er.email = 'Please enter a valid email'
@@ -24,8 +26,13 @@ export default function Contact({ query }) {
     setErr(er)
     if (Object.keys(er).length) return
     setStatus('sending')
-    // Demo: replace this timeout with Formspree, EmailJS or your own API endpoint
-    setTimeout(() => setStatus('sent'), 1200)
+    try {
+      await sendMessage({ name: f.name.trim(), email: f.email.trim(), company: f.company.trim(), teamSize: f.size, topic: f.topic, message: f.message.trim() })
+      setStatus('sent')
+    } catch (x) {
+      setErr({ form: x.message })
+      setStatus('idle')
+    }
   }
 
   return (
@@ -74,6 +81,8 @@ export default function Contact({ query }) {
                 <input type="checkbox" checked={f.agree} onChange={up('agree')} className="mt-0.5 size-4 accent-[#0f9d76]" />
                 <span>I agree to the privacy policy and to being contacted about my request.{err.agree && <span className="mt-1 block text-xs font-semibold text-coral">{err.agree}</span>}</span>
               </label>
+              <input type="text" name="website" value={f.website ?? ''} onChange={up('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+              {err.form && <p role="alert" className="rounded-2xl bg-coral/10 px-4 py-3 text-sm font-semibold text-coral sm:col-span-2">{err.form}</p>}
               <button disabled={status === 'sending'} className="btn-primary sm:col-span-2 sm:w-fit">{status === 'sending' ? <><span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Sending…</> : <><FiSend /> Send message</>}</button>
             </form>
           )}
